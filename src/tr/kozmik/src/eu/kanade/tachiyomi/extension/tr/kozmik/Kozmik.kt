@@ -59,7 +59,7 @@ abstract class Kozmik : KeiSource() {
             }.distinct()
 
             SManga.create().apply {
-                url = postUrl
+                this.url = postUrl
                 this.title = title
                 thumbnail_url = thumbnail
                 description = summary
