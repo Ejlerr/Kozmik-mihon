@@ -6,11 +6,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+EXTENSIONS_SOURCE = ROOT.parent / "extensions-source"
+sys.path.insert(0, str(EXTENSIONS_SOURCE / ".github" / "scripts"))
 from google.protobuf import json_format
 import index_pb2
 
-ROOT = Path(__file__).resolve().parents[2]
-BUILD_ROOT = ROOT / "extensions-source" / "src" / "tr" / "kozmik" / "build"
+BUILD_ROOT = EXTENSIONS_SOURCE / "src" / "tr" / "kozmik" / "build"
 INFO = BUILD_ROOT / "keiyoushi-source-info.json"
 APK_DIR = BUILD_ROOT / "outputs" / "apk" / "release"
 FINGERPRINT = os.environ["SIGNING_KEY_FINGERPRINT"].replace(":", "").lower()
